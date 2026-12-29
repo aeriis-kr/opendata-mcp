@@ -1,24 +1,38 @@
 {
-	"name": "open-data-mcp",
-	"version": "1.0.1",
+	"name": "@aeriis-kr/opendata-mcp",
+	"version": "1.0.3",
 	"description": "",
-	"main": "index.js",
-	"module": "./src/index.ts",
+	"main": "./build/index.js",
+	"module": "./build/index.js",
 	"type": "module",
+  "bin": {
+    "opendata-mcp": "build/http.js"
+  },
+  "files": [
+    "build",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
 	"scripts": {
-		"dev": "npx @smithery/cli dev",
-		"typecheck": "tsc --noEmit"
+		"dev": "tsx watch src/http.ts",
+		"build": "tsc",
+		"start": "node build/http.js",
+		"test": "node --import tsx --test test/*.test.ts",
+		"typecheck": "tsc --noEmit",
+    "prepack": "npm run build"
 	},
 	"keywords": [],
 	"author": "",
 	"license": "ISC",
 	"dependencies": {
-		"@modelcontextprotocol/sdk": "^1.17.3",
+		"@modelcontextprotocol/sdk": "^1.30.0",
 		"winston": "^3.17.0",
 		"zod": "^3.25.76"
 	},
 	"devDependencies": {
-		"@smithery/cli": "^1.2.4",
 		"@types/node": "20.19.11",
 		"tsx": "^4.19.4",
 		"typescript": "^5.6.3"
